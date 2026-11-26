@@ -1,29 +1,33 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <RootNamespace></RootNamespace>
+    <RootNamespace>Ci</RootNamespace>
     <NoWarn>CS0649;CS0169</NoWarn>
-    <LangVersion>10</LangVersion>
+    <LangVersion>13</LangVersion>
     <IsPackable>false</IsPackable>
-    <NukeTelemetryVersion>1</NukeTelemetryVersion>
+    <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BimLab.Nuke" Version="2024.2.1" />
-    <PackageReference Include="Nuke.Common" Version="8.1.2" />
-    <PackageReference Include="Tools.InnoSetup" Version="6.3.1" IncludeAssets="All" />
-    <PackageReference Include="NuGet.CommandLine" Version="6.11.1">
+    <PackageReference Include="Isotopes" Version="10.0.0" />
+    <PackageReference Include="Tools.InnoSetup" Version="7.1.0" IncludeAssets="All" />
+    <PackageReference Include="JetBrains.Annotations" Version="2026.2.0">
       <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
-    <NukeSpecificationFiles Include="**\*.json" Exclude="bin\**;obj\**" />
-    <NukeExternalFiles Include="**\*.*.ext" Exclude="bin\**;obj\**" />
+    <Using Include="System" />
+    <Using Include="JetBrains.Annotations" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FalloutSpecificationFiles Include="**\*.json" Exclude="bin\**;obj\**" />
+    <FalloutExternalFiles Include="**\*.*.ext" Exclude="bin\**;obj\**" />
     <None Remove="*.csproj.DotSettings;*.ref.*.txt" />
 
     <!-- Common build related files -->
@@ -43,10 +47,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\source\InnoSetup.ScriptBuilder\InnoSetup.ScriptBuilder.csproj" />
+    <ProjectReference Include="..\src\InnoSetup.ScriptBuilder\InnoSetup.ScriptBuilder.csproj" />
   </ItemGroup>
-<!--  <Target Name="CopyIsTools" BeforeTargets="Build">-->
-<!--    <Copy SourceFiles="${InnoSetupCompiler}" DestinationFolder="${TargetDir}" />-->
-<!--  </Target>-->
-  
+
 </Project>
